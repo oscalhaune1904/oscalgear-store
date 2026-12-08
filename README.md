@@ -1,40 +1,130 @@
-# OSCAL GEAR — Boutique Gaming Gear Store & SEO/GEO Blog
+# OSCAL GEAR — Website Gaming Gear & Blog Đánh Giá Chuẩn SEO/GEO
 
-Website thương mại điện tử và chuyên trang đánh giá thiết bị Gaming Gear **OSCAL GEAR** (26 sản phẩm chính hãng + 26 bài viết đánh giá chuyên sâu chuẩn SEO/GEO).
+> **OSCAL GEAR** là website bán lẻ gaming gear tại Việt Nam (Hà Nội & TP.HCM), xây dựng bằng HTML/CSS/JavaScript tĩnh và triển khai trên Vercel tại **https://www.phamnguyenduchau.id.vn**. Website gồm **26 sản phẩm** (chuột gaming, bàn phím Hall Effect, tai nghe IEM, màn hình QD-OLED, phụ kiện), **26 bài đánh giá chuyên sâu**, giỏ hàng, mã giảm giá, thanh toán COD/VietQR (chế độ thử nghiệm) và được tối ưu cho cả SEO truyền thống lẫn GEO (Generative Engine Optimization).
 
-## 1. Tính năng chính đã hoàn thiện
-- **Giao diện Responsive & Dark/Light Mode:** Hiển thị tối ưu trên máy tính và điện thoại (thanh `.mobile-menu-bar` đồng bộ toàn site), sử dụng bảng màu Đen Obsidian – Hồng Pastel / Xanh Trắng.
-- **Bán hàng đầy đủ (chế độ thử nghiệm):**
-  - 26 sản phẩm thuộc 5 nhóm: Chuột Gaming (4), Bàn phím cơ HE/Gasket (4), Tai nghe & Micro (4), Màn hình OLED (4), Phụ kiện & Ghế (10).
-  - Bộ lọc theo danh mục, khoảng giá, màu sắc, sắp xếp và tìm kiếm nhanh.
-  - Giỏ hàng (`localStorage`), mã giảm giá (`OSCAL10` giảm 10%, `ESPORTS200` giảm 200.000₫) và **2 phương thức thanh toán**: **COD** (thanh toán khi nhận hàng) & **VietQR 24/7**.
-- **Tin tức / Blog (26 bài viết hoàn chỉnh chuẩn SEO):**
-  - Mỗi sản phẩm có 1 bài đánh giá chuyên sâu 6 phần kèm bảng đo kiểm, Schema JSON-LD (`TechArticle`, `BreadcrumbList`, `FAQPage`), canonical URL và nguồn ảnh minh bạch.
-  - Hỗ trợ lọc chuyên mục, **tìm kiếm bài viết theo thời gian thực** (hỗ trợ tiếng Việt không dấu) và **Bài viết liên quan** ở từng bài.
-- **Liên hệ & Mạng xã hội:** Form liên hệ tư vấn (`#contact-form`) trên trang chủ kèm nút kết nối nhanh **Zalo** & **Facebook** (khu vực "Kết nối nhanh"), hiển thị trên mọi thiết bị.
-- **Plugin WordPress tự phát triển (`wp-plugin/oscalgear-seo-toolkit/`):**
-  - Cài đặt qua WP Admin -> *Cài đặt -> OSCAL SEO & Analytics*.
-  - Tự động chèn Google Search Console, Google Analytics 4 (`gtag.js`), Schema `Article` JSON-LD, tính thời gian đọc và hiển thị Bài viết liên quan (`[oscal_related_posts]`). Xem chi tiết giải thích từng phần tại [wp-plugin/oscalgear-seo-toolkit/README.md](wp-plugin/oscalgear-seo-toolkit/README.md).
+## Thông tin nhanh
 
-## 2. Cấu trúc SEO, Index Google & Phân tích
-- **`sitemap.xml`:** Khai báo đầy đủ trang chủ, 26 trang sản phẩm, trang chuyên mục `/news/` và 26 bài viết để Googlebot thu thập dữ liệu nhanh và không bỏ sót URL.
-- **`robots.txt`:** Cho phép bot tìm kiếm (Googlebot, GPTBot, PerplexityBot...) thu thập toàn bộ `/products/`, `/news/`, `/llms.txt` và chặn các tham số lọc/sắp xếp trùng lặp (`?*sort=`, `?*filter=`), đồng thời trỏ tới `https://www.phamnguyenduchau.id.vn/sitemap.xml`.
-- **Google Search Console & Google Analytics 4:** Đã kết nối mã thật `G-BK349MGZC8` (gtag.js) và mã xác minh GSC trong toàn bộ 54 file HTML; plugin WordPress cũng điền sẵn 2 mã này khi kích hoạt. Việc còn lại là gửi `sitemap.xml` trong GSC và chờ Google index.
-- **Tối ưu tốc độ (PageSpeed):** Toàn bộ ảnh sản phẩm đã chuyển sang WebP (~900px, tổng dung lượng ảnh giảm từ ~7,2MB xuống ~1,2MB), hero preload cho LCP, ảnh dưới màn hình `loading="lazy"`; `vercel.json` bật cache 7 ngày cho `/images/`, `/assets/` và security headers (`HSTS`, `nosniff`, `X-Frame-Options`, `Referrer-Policy`).
+| Mục | Nội dung |
+| --- | --- |
+| Tên dự án | OSCAL GEAR |
+| Loại hình | Website thương mại điện tử + blog đánh giá (đồ án sinh viên) |
+| Website | https://www.phamnguyenduchau.id.vn |
+| Mã nguồn | https://github.com/oscalhaune1904/oscalgear-store |
+| Công nghệ | HTML5, CSS3, JavaScript thuần — không database, không framework |
+| Triển khai | Vercel (static hosting), tên miền riêng, HTTPS |
+| Quy mô nội dung | 26 sản phẩm / 5 nhóm, 26 bài viết, 54 trang nội dung |
+| Ngôn ngữ | Tiếng Việt |
+| Giấy phép | MIT (xem [LICENSE](LICENSE)) |
+| Cập nhật lần cuối | 08/12/2026 |
 
-## 3. Liệt kê Theme, Plugin, Font & Ảnh kèm Giấy phép (Không dùng bản nulled)
+## 1. OSCAL GEAR là gì?
+
+OSCAL GEAR là cửa hàng gaming gear theo phong cách boutique, tập trung vào hai bảng màu **Đen Obsidian** và **Hồng Pastel**. Danh mục gồm 5 nhóm: chuột gaming không dây 4000–8000Hz, bàn phím cơ Hall Effect/Gasket, tai nghe IEM và không dây, màn hình QD-OLED 240–360Hz, phụ kiện và ghế công thái học.
+
+Website phục vụ hai mục đích:
+
+1. **Bán hàng:** xem sản phẩm, lọc theo nhóm/giá/màu, tìm kiếm, thêm giỏ, áp mã giảm giá, đặt hàng COD hoặc chuyển khoản VietQR.
+2. **Nội dung:** 26 bài đánh giá chi tiết 6 phần kèm bảng đo kiểm, trả lời câu hỏi của người mua và hỗ trợ SEO.
+
+> Đây là đồ án học tập. Đơn hàng và thanh toán chạy ở chế độ thử nghiệm: không gửi đơn thật, không trừ tiền.
+
+## 2. Tính năng chính
+
+### 2.1. Mua sắm
+
+- 26 sản phẩm, 5 nhóm; lọc theo danh mục, khoảng giá, màu sắc; sắp xếp và tìm kiếm nhanh.
+- Giỏ hàng lưu bằng `localStorage` — tải lại trang không mất.
+- Mã giảm giá: `OSCAL10` (giảm 10%) và `ESPORTS200` (giảm 200.000₫).
+- Thanh toán: COD (nhận hàng trả tiền) và VietQR 24/7, ở chế độ thử nghiệm.
+
+### 2.2. Blog và nội dung
+
+- 26 bài đánh giá tương ứng 26 sản phẩm, mỗi bài 6 phần + bảng đo kiểm.
+- Lọc chuyên mục, tìm kiếm bài viết theo thời gian thực (hỗ trợ tiếng Việt không dấu).
+- Khối "Bài viết liên quan" ở cuối mỗi bài; mỗi bài có dòng "Nguồn ảnh".
+
+### 2.3. Giao diện
+
+- Responsive trên máy tính và điện thoại; thanh menu mobile đồng bộ toàn site.
+- Mặc định nền tối (Đen Obsidian – Hồng Pastel), có nút chuyển sáng/tối.
+
+### 2.4. Liên hệ
+
+- Form tư vấn trên trang chủ, nút Zalo và Facebook trên mọi trang.
+
+## 3. Kiến trúc và công nghệ
+
+- **Static site:** 54 trang nội dung sinh sẵn (1 trang chủ, 26 trang sản phẩm, 1 trang chuyên mục, 26 bài viết), không cần build, không database.
+- **Dữ liệu sản phẩm** nằm trong `js/store.js`; giao diện và logic trong `css/`, `js/`; ảnh trong `images/` và `assets/images/`.
+- **Triển khai:** push lên nhánh `main` → Vercel tự deploy bản tĩnh; tên miền chính dùng `www`, tên miền gốc chuyển hướng 308 về `www`.
+- **Không có trang quản trị** trên web thật, nên giảm rủi ro bị dò mật khẩu.
+
+## 4. Tối ưu SEO và GEO
+
+- **Canonical:** mỗi trang khai báo URL chuẩn `https://www.phamnguyenduchau.id.vn/...`; tên miền gốc chuyển hướng 308.
+- **Sitemap:** `sitemap.xml` khai báo 56 đường dẫn (trang chủ, 26 sản phẩm, trang chuyên mục, 26 bài viết, `llms.txt`, `llms-full.txt`).
+- **Robots:** `robots.txt` cho phép bot tìm kiếm và 7 bot AI (GPTBot, OAI-SearchBot, ChatGPT-User, Google-Extended, PerplexityBot, ClaudeBot, Applebot-Extended), chặn tham số lọc gây trùng nội dung.
+- **Cho AI đọc:** `llms.txt` tóm tắt 26 sản phẩm kèm giá, `llms-full.txt` là bản đầy đủ cho mô hình ngôn ngữ.
+- **Dữ liệu có cấu trúc (JSON-LD):** trang sản phẩm có `Product`, `Offer`, `BreadcrumbList`; bài viết có `TechArticle`, `FAQPage`, `BreadcrumbList`, `Person`, `Organization`.
+- **Đo lường:** Google Analytics 4 (`G-BK349MGZC8`) và Google Search Console (thẻ xác minh meta) gắn trên toàn bộ 54 trang.
+- **Open Graph/Twitter Card:** đầy đủ tiêu đề, mô tả, ảnh chia sẻ.
+
+## 5. Hiệu năng và bảo mật
+
+- Ảnh sản phẩm định dạng WebP (~900px), preload ảnh lớn đầu trang, ảnh dưới màn hình `loading="lazy"`.
+- PageSpeed Insights mobile ngày 07/12/2026: **Hiệu năng 75 · Trợ năng 92 · Best Practices 100 · SEO 100**.
+- `vercel.json` bật HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; cache 7 ngày cho `/images/` và `/assets/`.
+- `.gitignore` chặn `.env`, `wp-config.php`, file `.sql`/`.zip` và log khỏi Git.
+- Sao lưu: 1 file zip toàn site, 1 file zip HTML, 1 file HTML gộp mở offline (thư mục `backup/`, không đẩy lên Git).
+
+## 6. Plugin WordPress tự phát triển
+
+Thư mục [`wp-plugin/oscalgear-seo-toolkit/`](wp-plugin/oscalgear-seo-toolkit/) chứa plugin WordPress do nhóm tự viết (GPL-2.0+, có hỗ trợ của AI):
+
+- Chèn mã Google Analytics 4 và thẻ xác minh Search Console.
+- Tự sinh Schema `Article` JSON-LD cho bài viết.
+- Tính thời gian đọc và hiển thị "Bài viết liên quan" qua shortcode `[oscal_related_posts]`.
+- Cài đặt: copy thư mục vào `wp-content/plugins/` → kích hoạt → **Cài đặt → OSCAL SEO & Analytics**.
+
+Chi tiết từng hàm xem tại [README của plugin](wp-plugin/oscalgear-seo-toolkit/README.md).
+
+## 7. Giấy phép và nguồn (không dùng bản nulled)
+
 | Thành phần | Tên / Nguồn | Giấy phép | Ghi chú |
-| :--- | :--- | :--- | :--- |
-| Giao diện Frontend | OSCAL GEAR Custom Theme (HTML5/CSS3/JS) | MIT License | Nhóm tự xây dựng, không dùng theme bẻ khóa |
-| WordPress Plugin | `oscalgear-seo-toolkit` v1.0.0 | GPL-2.0+ | Nhóm tự phát triển (có sự hỗ trợ của AI) |
+| --- | --- | --- | --- |
+| Mã nguồn website | OSCAL GEAR Team | MIT | Xem file `LICENSE` |
+| Giao diện | OSCAL GEAR Custom Theme (HTML/CSS/JS) | MIT | Nhóm tự xây dựng, không dùng theme bẻ khóa |
+| Plugin WordPress | `oscalgear-seo-toolkit` v1.0.0 | GPL-2.0+ | Nhóm tự phát triển (có sự hỗ trợ của AI) |
 | Phông chữ | Be Vietnam Pro, Plus Jakarta Sans, JetBrains Mono (Google Fonts) | SIL Open Font License 1.1 | Nguồn chính thức từ Google Fonts |
-| Hình ảnh sản phẩm | `assets/images/*` & `images/*` | Tư liệu sản phẩm & Render chính hãng / OSCAL Studio | Đã ghi chú nguồn ảnh rõ ràng ở cuối cả 26 bài viết |
+| Hình ảnh | `assets/images/`, `images/` | Tư liệu sản phẩm & render của hãng / OSCAL Studio | Ghi nguồn ở cuối cả 26 bài viết |
 
-> **Ghi chú bản quyền ảnh:** Ảnh minh họa được tổng hợp từ tư liệu/render của hãng và các trang bán lẻ tham khảo (GearVN, Sông Phương, OSCAL Lab) cho mục đích demo đồ án; mỗi bài viết đều có dòng "Nguồn ảnh" ở cuối. Khi chạy production chính thức, nên thay bằng ảnh tự chụp hoặc ảnh đã xin phép.
+> **Ghi chú bản quyền ảnh:** Ảnh minh họa được tổng hợp từ tư liệu/render của hãng và các trang bán lẻ tham khảo (GearVN, Sông Phương, OSCAL Lab) cho mục đích demo đồ án. Mỗi bài viết có dòng "Nguồn ảnh" ở cuối; 26 trang sản phẩm dùng chung nguồn ảnh này. Khi chạy production chính thức, nên thay bằng ảnh tự chụp hoặc ảnh đã xin phép.
 
-## 4. Checklist Bảo mật, Sao lưu & Vận hành Production
-- **Security headers (bản tĩnh/Vercel):** `vercel.json` bật `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` và cache 7 ngày cho ảnh.
-- **Tên miền & HTTPS:** Triển khai trên tên miền riêng có chứng chỉ SSL/TLS (HTTPS) và chuyển hướng `http://` -> `https://`.
-- **Không lộ thông tin nhạy cảm:** File `.gitignore` đã loại trừ `wp-config.php`, `.env`, file sao lưu `.sql`/`.zip` và log hệ thống khỏi Git.
-- **Bảo mật WordPress (khi chạy bản WP):** Dùng mật khẩu mạnh (>= 14 ký tự), cài plugin giới hạn đăng nhập sai (Limit Login Attempts) hoặc reCAPTCHA ở trang `/wp-login.php`, luôn cập nhật WordPress core & plugin bản mới nhất.
-- **Sao lưu & Khôi phục:** Thiết lập sao lưu tự động định kỳ hàng tuần (database + `wp-content`) qua UpdraftPlus hoặc snapshot của hosting và kiểm tra khôi phục thử trước khi bàn giao.
+## 8. Câu hỏi thường gặp (FAQ)
+
+**Website có bán hàng thật không?**
+Không. Đây là đồ án học tập, đơn hàng và thanh toán chỉ mô phỏng.
+
+**Website có bao nhiêu sản phẩm và bài viết?**
+26 sản phẩm chia 5 nhóm và 26 bài đánh giá, tổng cộng 54 trang nội dung.
+
+**Website làm bằng công nghệ gì?**
+HTML5, CSS3, JavaScript thuần; không database, không framework; triển khai tĩnh trên Vercel.
+
+**Đã tối ưu SEO/GEO những gì?**
+Canonical, sitemap 56 URL, robots.txt cho bot AI, llms.txt/llms-full.txt, JSON-LD, Open Graph, GA4 và Search Console.
+
+**Các con số đánh giá (sao, lượt đánh giá) có phải thật không?**
+Không. Đó là dữ liệu mẫu để thử nghiệm rich results, sẽ được thay bằng đánh giá thật khi chạy production.
+
+**Liên hệ ở đâu?**
+Form tư vấn trên trang chủ, nút Zalo và Facebook trên mọi trang.
+
+**Mã nguồn ở đâu?**
+Tại https://github.com/oscalhaune1904/oscalgear-store.
+
+## 9. Liên hệ và cập nhật
+
+- Website: https://www.phamnguyenduchau.id.vn
+- Mã nguồn: https://github.com/oscalhaune1904/oscalgear-store
+- Cập nhật lần cuối: 08/12/2026
