@@ -24,6 +24,7 @@ desktop.ini
 node_modules/
 vendor/
 .vercel/
+backup/
 
 .vercel
 .env*
