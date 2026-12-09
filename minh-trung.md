@@ -1,3 +1,3 @@
 Nguyễn Minh Trung
-126000063
-Phụ trách: chỉnh sửa web
+MSSV: 126000063
+Phần phụ trách: chỉnh sửa web
